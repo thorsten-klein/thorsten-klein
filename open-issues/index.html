@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open work · Thorsten Klein</title>
+  <meta name="description" content="Open issues and pull requests in Thorsten Klein's repositories.">
+  <link rel="icon" href="https://github.com/thorsten-klein.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Thorsten Klein</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="optional" href="../index.html#about">About</a>
+      <a class="optional" href="../index.html#stack">Stack</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#work">Open work</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <a href="../index.html">← Back to home</a>
+      <h1 style="margin-top:16px">Open work</h1>
+      <p>
+        All open issues and pull requests in my repositories, live from GitHub.
+        Items without an update for a while are marked as stale.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-body">
+    <div class="wrap">
+      <div id="stats" class="stats"></div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="toolbar" role="group" aria-label="Filter">
+            <button data-filter="all" aria-pressed="true">All</button>
+            <button data-filter="issue" aria-pressed="false">Issues</button>
+            <button data-filter="pr" aria-pressed="false">Pull requests</button>
+            <button data-filter="stale" aria-pressed="false">Stale</button>
+          </div>
+          <a href="https://github.com/issues?q=is%3Aopen+user%3Athorsten-klein">Open on GitHub ↗</a>
+        </div>
+        <div id="issues"><p class="panel-empty muted">Loading…</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="contact" class="site-footer">
+  <div class="wrap">
+    <span class="footer-copy">© Thorsten Klein</span>
+    <div class="footer-links">
+    <a class="follow-btn" href="mailto:thorsten.klein.git@gmail.com" title="Contact via Mail" aria-label="Contact via Mail">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <span class="mail-label"><span class="follow-long">Contact via </span>Mail</span>
+    </a>
+    <a class="follow-btn" href="https://www.linkedin.com/in/thorsten-klein-4a3264153/" title="Connect on LinkedIn" aria-label="Connect on LinkedIn">
+      <svg viewBox="0 0 24 24" class="filled"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <span class="mail-label"><span class="follow-long">Connect on </span>LinkedIn</span>
+    </a>
+    <a class="follow-btn" href="https://github.com/thorsten-klein" title="Follow me on GitHub" aria-label="Follow me on GitHub">
+      <svg viewBox="0 0 24 24" class="filled"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+      <span class="mail-label">Follow<span class="follow-long"> me on GitHub</span></span>
+    </a>
+    <a class="bmc" href="https://buymeacoffee.com/thorsten.klein" title="Buy me a coffee">
+      <img src="https://thorsten-klein.github.io/logic-puzzles/img/buy-me-a-coffee.svg" alt="Buy me a coffee" width="165" height="40">
+    </a>
+    </div>
+  </div>
+</footer>
+
+<script src="../github.js"></script>
+<script>
+  const box = document.getElementById("issues");
+  let items = [];
+  let filter = "all";
+
+  const FILTERS = {
+    all: () => true,
+    issue: i => !isPR(i),
+    pr: isPR,
+    stale: isStale,
+  };
+
+  // Show the items, grouped by repository.
+  function render() {
+    const shown = items.filter(FILTERS[filter]);
+    if (!shown.length) {
+      box.innerHTML = '<p class="panel-empty muted">Nothing here. 🎉</p>';
+      return;
+    }
+    const groups = {};
+    for (const i of shown) (groups[repoOf(i)] ||= []).push(i);
+    box.innerHTML = Object.keys(groups).sort().map(repo => `
+      <div class="repo-group">
+        <h4><a href="https://github.com/${GH_USER}/${esc(repo)}">${esc(repo)}</a>
+          <span class="muted">· ${groups[repo].length}</span></h4>
+        <ul class="items">${groups[repo].map(i => itemHTML(i, false)).join("")}</ul>
+      </div>`).join("");
+  }
+
+  document.querySelectorAll(".toolbar button").forEach(b => b.addEventListener("click", () => {
+    filter = b.dataset.filter;
+    document.querySelectorAll(".toolbar button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    render();
+  }));
+
+  fetchOpenItems()
+    .then(data => {
+      items = data;
+      document.getElementById("stats").innerHTML = statsHTML(summarize(items));
+      render();
+    })
+    .catch(err => { box.innerHTML = `<div class="panel-empty">${errorHTML(err)}</div>`; });
+</script>
+</body>
+</html>
